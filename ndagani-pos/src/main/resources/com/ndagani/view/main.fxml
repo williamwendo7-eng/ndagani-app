@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ndagani.view.MainController">
+   <stylesheets>
+      <URL value="@pos.css" />
+   </stylesheets>
+
+   <top>
+      <MenuBar>
+         <Menu text="Sales">
+            <MenuItem onAction="#onNewSale" text="New Sale (clear cart)" />
+            <SeparatorMenuItem />
+            <MenuItem onAction="#onLogout" text="Log out" />
+         </Menu>
+         <Menu text="Stock">
+            <MenuItem fx:id="viewStockItem" onAction="#onViewStock" text="View Stock Levels" />
+         </Menu>
+         <Menu text="Head Office">
+            <MenuItem fx:id="syncItem" onAction="#onSync" text="Sync with Head Office" />
+         </Menu>
+         <Menu text="Administration">
+            <MenuItem fx:id="backOfficeItem" onAction="#onOpenBackOffice" text="Open Back Office" />
+         </Menu>
+      </MenuBar>
+   </top>
+
+   <!-- The sales screen lives in its own file; fx:id="pos" makes the controller
+        available here as the field "posController". -->
+   <center>
+      <fx:include fx:id="pos" source="pos.fxml" />
+   </center>
+
+   <bottom>
+      <HBox styleClass="status-bar">
+         <Label fx:id="userLabel" />
+      </HBox>
+   </bottom>
+</BorderPane>

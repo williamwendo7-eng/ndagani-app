@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox prefHeight="560.0" prefWidth="1000.0" spacing="14.0"
+      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.ndagani.view.PosController">
+   <padding>
+      <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
+   </padding>
+
+   <!-- LEFT: product search + product table + quantity -->
+   <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+      <Label styleClass="section-title" text="Products" />
+      <HBox alignment="CENTER_LEFT" spacing="8.0">
+         <TextField fx:id="searchField" promptText="Search by name or category" HBox.hgrow="ALWAYS" />
+         <ProgressIndicator fx:id="progressIndicator" prefHeight="24.0" prefWidth="24.0" visible="false" />
+      </HBox>
+      <TableView fx:id="productTable" VBox.vgrow="ALWAYS">
+         <columns>
+            <TableColumn fx:id="nameCol" prefWidth="210.0" text="Product" />
+            <TableColumn fx:id="categoryCol" prefWidth="110.0" text="Category" />
+            <TableColumn fx:id="priceCol" prefWidth="90.0" text="Price (KES)" />
+            <TableColumn fx:id="stockCol" prefWidth="60.0" text="Stock" />
+         </columns>
+      </TableView>
+      <HBox alignment="CENTER_LEFT" spacing="8.0">
+         <Label text="Quantity:" />
+         <TextField fx:id="quantityField" prefWidth="80.0" text="1" />
+         <Button fx:id="addButton" onAction="#onAddToCart" text="Add to cart" />
+      </HBox>
+   </VBox>
+
+   <!-- RIGHT: cart + total + payment + checkout -->
+   <VBox prefWidth="440.0" spacing="8.0">
+      <Label styleClass="section-title" text="Cart" />
+      <TableView fx:id="cartTable" VBox.vgrow="ALWAYS">
+         <columns>
+            <TableColumn fx:id="cartNameCol" prefWidth="190.0" text="Item" />
+            <TableColumn fx:id="cartQtyCol" prefWidth="50.0" text="Qty" />
+            <TableColumn fx:id="cartPriceCol" prefWidth="80.0" text="Price" />
+            <TableColumn fx:id="cartTotalCol" prefWidth="100.0" text="Line total" />
+         </columns>
+      </TableView>
+      <Button fx:id="removeButton" onAction="#onRemoveFromCart" text="Remove selected item" />
+      <Label fx:id="totalLabel" styleClass="total-label" />
+      <HBox alignment="CENTER_LEFT" spacing="8.0">
+         <Label text="Payment:" />
+         <ComboBox fx:id="paymentCombo" />
+      </HBox>
+      <TextField fx:id="paymentField" />
+      <Button fx:id="checkoutButton" maxWidth="Infinity" onAction="#onCheckout" text="Checkout" />
+   </VBox>
+</HBox>

@@ -1,0 +1,15 @@
+.root { -fx-font-size: 13px; }
+
+.app-title { -fx-font-size: 22px; -fx-font-weight: bold; }
+.section-title { -fx-font-size: 15px; -fx-font-weight: bold; }
+.total-label { -fx-font-size: 22px; -fx-font-weight: bold; }
+.error-label { -fx-text-fill: #c0392b; }
+.status-bar { -fx-background-color: #ecf0f1; -fx-padding: 4 10 4 10; }
+
+/* Task 3(b): red border while the quantity input is invalid.
+   The controller adds / removes the style class "invalid". */
+.text-field.invalid {
+    -fx-border-color: red;
+    -fx-border-width: 2;
+    -fx-border-radius: 3;
+}
